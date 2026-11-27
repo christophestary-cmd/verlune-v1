@@ -85,6 +85,7 @@ function pdp(){
   evViewItem(p);
   var v=$('#viewers'); if(v){v.textContent=(5+Math.floor(Math.random()*16))+' personnes regardent ce produit en ce moment'}
   $$('.size:not([disabled])').forEach(function(b){b.onclick=function(){$$('.size').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');chosen=b.dataset.size;evViewItem(p)}});
+  var pb=$('.size[aria-pressed=true]'); if(pb)chosen=pb.dataset.size;
   var add=$('#add'); add.onclick=function(){
     var t0=Date.now();while(Date.now()-t0<350){}
     if(!chosen){$('#msg').textContent='Choisissez une taille';return}
